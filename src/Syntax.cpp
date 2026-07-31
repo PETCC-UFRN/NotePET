@@ -385,11 +385,57 @@ char ScopeValidator::closingFor(char opener) noexcept {
 // [MISSÃO 3.2 - INÍCIO: Validação de emparelhamento de chaves/parênteses usando stack<char>]
 // =============================================================================
 bool ScopeValidator::validate(const string& text, string* mismatchDetail) {
-    (void)text;
-    (void)mismatchDetail;
-    return true; // Validação de escopo ainda não implementada.
-}
+    
+    (void)text; // remover
+    (void)mismatchDetail; // remover
 
+
+    // Dica 1: Veja esta sequência de delimitadores de abertura: '(...{...[...'
+    // O algoritmo lê primeiro o '(', depois o '{' e, por último, o '['.
+    // Como o '[' foi o último delimitador de abertura encontrado, espera-se
+    // que ele seja fechado primeiro.
+
+    // Dica 2: A função 'closingFor' implementada acima retorna o delimitador de fechamento 
+    // de cada delimitador de abertura. 
+
+    // Dica 3: O parâmetro 'mismatchDetail' é um ponteiro. Ele serve para enviarmos 
+    // uma mensagem de erro detalhada de volta para a interface do editor.
+    // Como boa prática, sempre verifique se o ponteiro não é nulo antes de usá-lo:
+    // if (mismatchDetail != nullptr) {
+    //     *mismatchDetail = string("'") + openers.top() +
+    //                              "' foi fechado com '" + c + "', mas esperava-se '" +
+    //                              expected + "'";
+    // }
+
+    /* 
+    PSEUDOCÓDIGO:
+
+    crie openers
+    
+    Para cada caractere 'c' dentro do texto (string 'text'):
+    
+        Se 'c' for um delimitador de abertura (use isOpener(c)):
+            Adicione 'c' no topo de openers
+            
+        Senão, se 'c' for um delimitador de fechamento (use isCloser(c)):
+        
+            Se openers estiver vazio:
+                Retorne false
+                
+            Se 'c' NÃO for o fechamento correto para o topo de openers (use closingFor(ultimo_openers)):
+                Retorne false
+                
+            Remova o elemento do topo de openers(o par foi validado com sucesso)
+            
+    Após verificar todo o texto, se openers NÃO estiver vazio:
+        Retorne false
+        
+    Se o código chegou até aqui, o escopo está validado:
+    Retorne true
+    */
+
+    return true; 
+}
 // =============================================================================
 // [MISSÃO 3.2 - FIM]
 // =============================================================================

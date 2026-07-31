@@ -2,24 +2,6 @@
 
 Este documento descreve o raciocínio esperado para cada missão. Não contém o código de solução. Use o material para orientar alunos e avaliar entregas.
 
-### [MISSÃO 1.1] RawLineStore: Array Dinâmico Manual no Heap
-
-**Enunciado detalhado:**
-Implemente uma estrutura de array expansível sem usar `std::vector`, gerenciando um bloco contíguo de `std::string` alocado no heap via `std::unique_ptr<string[]>`. A estrutura precisa suportar `append()` (adicionar ao final), `at()` (acesso com verificação de limites) e relatar corretamente `size()`/`capacity()`.
-
-**Passo a passo do raciocínio:**
-* O aluno precisa entender que unique_ptr gere um array no heap e chama delete automaticamente.
-* A função append precisa verificar se size é igual a capacity. Se os valores forem iguais, o array deve crescer antes da inserção.
-* Crescer o array exige alocar um bloco maior, mover os elementos existentes e descartar o bloco antigo.
-* Dobrar a capacidade a cada realocação garante custo amortizado constante por inserção.
-* A função at precisa validar o índice explicitamente e lançar std::out_of_range se o valor for inválido.
-
-**Descrição da Solução Ideal:**
-* O método append tem complexidade amortizada constante.
-* A operação de crescimento move os elementos com std::move para evitar cópias de std::string.
-* O método at opera em tempo constante e lança exceção para índice fora do intervalo permitido.
-* A capacidade inicial é um valor fixo. As realocações dobram essa capacidade.
-
 ### [MISSÃO 1.2] linearSearch: Busca Sequencial de Substring
 
 **Enunciado detalhado:**
@@ -67,36 +49,6 @@ Ordene as linhas do buffer em ordem lexicográfica crescente, usando o algoritmo
 * Ordenação ocorre no próprio vetor usando apenas uma variável temporária.
 * O algoritmo mantém a estabilidade dos elementos.
 
-### [MISSÃO 2.1] TextBuffer: Operações de Linha
-
-**Enunciado detalhado:**
-Implemente as operações fundamentais de manipulação de linhas sobre o `std::vector<std::string>`: dividir uma linha em duas no ponto do cursor (Enter), mesclar uma linha com a anterior (Backspace no início de linha), inserir uma linha em um índice arbitrário, remover uma linha por índice, e os acessores `getLine`/`lineCount`.
-
-**Passo a passo do raciocínio:**
-* Na divisão de linha, o texto a partir da coluna de corte forma uma nova linha. O texto anterior permanece na original. Usa vector::insert com iteradores.
-* Na fusão, o conteúdo atual vai para o final da linha anterior, e a linha redundante é removida com vector::erase.
-* Inserir e remover por índice usam vector::insert e vector::erase.
-* Os métodos públicos atualizam a posição do cursor. Se o buffer ficar vazio, uma linha vazia é reinserida. Índices inválidos são ignorados.
-
-**Descrição da Solução Ideal:**
-* Uso de iteradores de std::vector e std::string para cortes e inserções.
-* O buffer sempre contém pelo menos uma linha.
-* O cursor é recolocado de forma previsível após as operações.
-
-### [MISSÃO 2.2] TextBuffer: Operações de Caractere e Cursor
-
-**Enunciado detalhado:**
-Implemente inserção e remoção de um único caractere na posição do cursor, e a movimentação do cursor (esquerda, direita, cima, baixo), usando iteradores da STL para localizar e manipular a posição exata dentro da `std::string` da linha.
-
-**Passo a passo do raciocínio:**
-* Para inserir caractere, o iterador localiza a posição e string::insert é usado. A nova posição do cursor baseia no iterador retornado.
-* Para remover caractere, a posição é localizada via iterador. O caractere é apagado com string::erase.
-* Movimento para a esquerda na coluna 0 leva o cursor ao final da linha anterior. Movimento para a direita no final da linha leva ao início da próxima linha.
-* Ao mudar de linha verticalmente, a coluna do cursor é ajustada ao tamanho da nova linha.
-
-**Descrição da Solução Ideal:**
-* A navegação nas strings ocorre via iteradores.
-* O limite de coluna na movimentação vertical usa std::min.
 
 ### [MISSÃO 3.1] SyntaxHighlighter: Classificação de Tokens
 
@@ -116,13 +68,15 @@ Preencha as tabelas internas de palavras-chave (`keywords_`) e tipos (`types_`) 
 **Enunciado detalhado:**
 Implemente a validação de que todo delimitador de abertura (`(`, `[`, `{`) em um texto tem um fechamento correspondente e na ordem correta, usando `std::stack<char>`. Em caso de erro, preencher uma mensagem descritiva do tipo de problema encontrado.
 
+Implemente a validação de que todo delimitador de abertura (`(`, `[`, `{`) em um texto tem um fechamento correspondente e na ordem correta. Você deverá deduzir e escolher a estrutura de dados mais adequada para a tarefa.
+
 **Passo a passo do raciocínio:**
-* Percorrer o texto e empilhar delimitadores de abertura. Delimitadores de fechamento são comparados com o topo da pilha.
+* Percorrer o texto e guardar os delimitadores de abertura na estrutura escolhida.
 * Os erros incluem fechamento inesperado, par incompatível e delimitador não fechado.
 * Caracteres que não são delimitadores são ignorados.
 
 **Descrição da Solução Ideal:**
-* Uso de std::stack com complexidade linear na varredura.
+* Uso correto da estrutura de dados ideal resultando em complexidade linear na varredura
 * Mensagens de erro cobrem as três falhas possíveis.
 
 ### [MISSÃO 3.3] VariableIndex: Inserção Recursiva na Árvore
