@@ -460,9 +460,16 @@ unique_ptr<VariableIndex::Node> VariableIndex::insertNode(unique_ptr<Node> node,
         return make_unique<Node>(name);
     }
     if (name < node->value) {
-        node->left = insertNode(move(node->left), name, inserted);
+        
+        // DICA 1: A chave é menor, então a inserção continua na subárvore ESQUERDA.
+        // Como 'node->left' é um unique_ptr, você não pode passá-lo diretamente 
+        // para a recursão. É obrigatório transferir a posse usando std::move().
+
     } else if (node->value < name) {
-        node->right = insertNode(move(node->right), name, inserted);
+        
+        // DICA 2: A chave é maior, então a inserção continua na subárvore DIREITA.
+        // Aplique exatamente a mesma lógica da dica anterior, mas para 'node->right'.
+        
     } else {
         inserted = false; // Comportamento de conjunto (set): ignora duplicatas.
     }
@@ -470,11 +477,17 @@ unique_ptr<VariableIndex::Node> VariableIndex::insertNode(unique_ptr<Node> node,
 }
 
 void VariableIndex::insert(const string& name) {
-    bool inserted = false;
-    root_ = insertNode(move(root_), name, inserted);
-    if (inserted) {
-        ++size_;
-    }
+    (void)name; // Remova esta linha depois de implementar.
+
+    // DICA 3: Crie uma variável booleana local 'inserted' inicializada com false.
+    
+    // DICA 4: Chame a função 'insertNode', passando a raiz da árvore ('root_').
+    // Lembre-se: 'root_' também é um unique_ptr, então você precisa usar std::move(root_).
+    // O retorno dessa função deve ser salvo de volta na própria variável 'root_'.
+    
+    // DICA 5: Verifique se a variável 'inserted' ficou com o valor true.
+    // Se sim, significa que um novo nó foi realmente adicionado à árvore. 
+    // Nesse caso, incremente a contagem total de nós (variável 'size_').
 }
 
 // =============================================================================
@@ -501,10 +514,59 @@ void VariableIndex::inOrderCollect(const Node* node, vector<string>& out) {
 // [MISSÃO 4.3 - INÍCIO: Motor de autocompletar por prefixo sobre a BST]
 // =============================================================================
 
-vector<string> VariableIndex::autocomplete(const string& prefix) const {
-    (void)prefix;
-    return {}; // Intencionalmente vazio: autocomplete ainda não implementado.
+
+void VariableIndex::collectWithPrefix(const Node* node, const string& prefix,
+                                       vector<string>& out) {
+    if (node == nullptr) {
+        return;
+    }
+
+    // Verifica se node->value começa com `prefix` (equivalente C++ < 20 para starts_with).
+    const bool startsWithPrefix = node->value.rfind(prefix, 0) == 0;
+
+    if (startsWithPrefix) {
+        // Devido à ordenação alfabética completa, strings com este prefixo podem
+        // estar à esquerda e à direita. A busca in-order mantém a resposta ordenada.
+
+        // O que é uma busca In-Order?
+        // Em uma Árvore Binária de Busca, os valores menores ficam à esquerda 
+        // e os maiores à direita. A travessia Em-Ordem explora essa regra visitando:
+        // primeiro osnós da esquerda, depois o nó atual, e por fim os da direita.
+        // Isso nos garante que as palavras com esse prefixo serão adicionadas ao 
+        // vetor já em ordem alfabética.
+
+        // Passo a passo da travessia Em-Ordem:
+        // 1º. Chame a recursão 'collectWithPrefix' para o filho esquerdo (node->left.get());
+        // 2º. Adicione a palavra atual (node->value) no vetor 'out' (use .push_back());
+        // 3º. Chame a recursão 'collectWithPrefix' para o filho direito (node->right.get());
+        
+        return;
+    }
+
+    if (node->value < prefix) {
+        // palavras que só podem estar à direita.
+    } else {
+        // palavras que só podem estar à esquerda.
+    }
+
+
 }
+
+
+vector<string> VariableIndex::autocomplete(const string& prefix) const {
+    (void)prefix; // remover
+
+    // DICA 1: Crie um vetor de strings vazio para armazenar as sugestões.
+    
+    // DICA 2: Inicie a busca recursiva chamando a função 'collectWithPrefix'.
+    // Passe a raiz da árvore (use 'root_.get()' para extrair o ponteiro bruto), 
+    // o 'prefix' que veio como parâmetro e o vetor de sugestões.
+    
+    // DICA 3: Retorne o vetor com as sugestões.
+
+    return {}; // Apague esta linha e retorne o seu vetor.
+}
+
 
 // =============================================================================
 // [MISSÃO 4.3 - FIM]
