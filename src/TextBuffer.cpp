@@ -62,7 +62,7 @@ size_t RawLineStore::capacity() const noexcept {
 }
 
 // =============================================================================
-// [MISSÃO 1.2 - INÍCIO: Pesquisa sequencial (linear) de substring nas linhas]
+// [MISSÃO 2.1 - INÍCIO: Pesquisa sequencial (linear) de substring nas linhas]
 // =============================================================================
 
 long TextBuffer::linearSearch(const string& needle) const {
@@ -87,11 +87,11 @@ long TextBuffer::linearSearch(const string& needle) const {
 }
 
 // =============================================================================
-// [MISSÃO 1.2 - FIM]
+// [MISSÃO 2.1 - FIM]
 // =============================================================================
 
 // =============================================================================
-// [MISSÃO 1.3 - INÍCIO: Pesquisa binária por correspondência exata em linhas ordenadas]
+// [MISSÃO 2.2 - INÍCIO: Pesquisa binária por correspondência exata em linhas ordenadas]
 // =============================================================================
 
 long TextBuffer::binarySearch(const string& needle) const {
@@ -119,11 +119,11 @@ long TextBuffer::binarySearch(const string& needle) const {
 }
 
 // =============================================================================
-// [MISSÃO 1.3 - FIM]
+// [MISSÃO 2.2 - FIM]
 // =============================================================================
 
 // =============================================================================
-// [MISSÃO 1.4 - INÍCIO: Base de ordenação por inserção (Insertion sort) para ordenação alfabética]
+// [MISSÃO 2.3 - INÍCIO: Base de ordenação por inserção (Insertion sort) para ordenação alfabética]
 // =============================================================================
 
 void TextBuffer::insertionSort() {
@@ -135,7 +135,7 @@ void TextBuffer::insertionSort() {
 }
 
 // =============================================================================
-// [MISSÃO 1.4 - FIM]
+// [MISSÃO 2.3 - FIM]
 // =============================================================================
 
 
@@ -457,7 +457,7 @@ Cursor TextBuffer::getCursor() const noexcept {
 }
 
 // =============================================================================
-// [MISSÃO 4.2 - INÍCIO: Ordenação por fusão (Merge sort) para ordenação alfabética]
+// [MISSÃO 5.1 - INÍCIO: Ordenação por fusão (Merge sort) para ordenação alfabética] - fazer
 // =============================================================================
 
 void TextBuffer::mergeSort() {
@@ -484,7 +484,7 @@ void TextBuffer::mergeRanges(vector<string>& data,
 }
 
 // =============================================================================
-// [MISSÃO 4.2 - FIM]
+// [MISSÃO 5.1 - FIM]
 // =============================================================================
 
 // =============================================================================

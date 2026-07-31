@@ -184,10 +184,22 @@ const string& ThemePalette::resetToThemeCode(Theme theme) {
 // =============================================================================
 
 SyntaxHighlighter::SyntaxHighlighter() {
-    // Intencionalmente vazio: nenhuma palavra-chave nem tipo é registrado
-    // nesta versão.
+
+    // DICA 1: Preencha os conjuntos keywords_ e types_:
+
+    //   - keywords_ guarda palavras de CONTROLE DE FLUXO (ex.: "if", "else", "for", ...)
+    //   - types_ guarda nomes de TIPOS (ex.: "int", "double", "std::string", ...)
+
+    // DICA 2: A sintaxe para preencher um unordered_set de uma só vez é:
+    //   keywords_ = {"if", "else", /* ...complete... */};
+
     applyThemePalette();
 }
+
+// =============================================================================
+// [MISSÃO 3.1 - FIM]
+// =============================================================================
+
 
 // -----------------------------------------------------------------------------
 // Helpers da infraestrutura base de tokenização. Se o aluno não tiver
@@ -382,7 +394,7 @@ char ScopeValidator::closingFor(char opener) noexcept {
 }
 
 // =============================================================================
-// [MISSÃO 3.2 - INÍCIO: Validação de emparelhamento de chaves/parênteses usando stack<char>]
+// [MISSÃO 3.2 - INÍCIO: Validação de emparelhamento de chaves/parênteses usando _____<char>]
 // =============================================================================
 bool ScopeValidator::validate(const string& text, string* mismatchDetail) {
     
@@ -395,8 +407,9 @@ bool ScopeValidator::validate(const string& text, string* mismatchDetail) {
     // Como o '[' foi o último delimitador de abertura encontrado, espera-se
     // que ele seja fechado primeiro.
 
-    // Dica 2: A função 'closingFor' implementada acima retorna o delimitador de fechamento 
-    // de cada delimitador de abertura. 
+    // Dica 2: Use as funções auxiliares 'closingFor', 'isOpener' e 'isCloser' implementadas 
+    // acima para validar o emparelhamento dos delimitadores. 'closingFor' retorna o delimitador 
+    // de fechamento de cada delimitador de abertura. 
 
     // Dica 3: O parâmetro 'mismatchDetail' é um ponteiro. Ele serve para enviarmos 
     // uma mensagem de erro detalhada de volta para a interface do editor.
@@ -408,6 +421,7 @@ bool ScopeValidator::validate(const string& text, string* mismatchDetail) {
     // }
 
     /* 
+
     PSEUDOCÓDIGO:
 
     crie openers
@@ -415,7 +429,7 @@ bool ScopeValidator::validate(const string& text, string* mismatchDetail) {
     Para cada caractere 'c' dentro do texto (string 'text'):
     
         Se 'c' for um delimitador de abertura (use isOpener(c)):
-            Adicione 'c' no topo de openers
+            Adicione 'c' no topo de openers e pule para o próximo caractere;    
             
         Senão, se 'c' for um delimitador de fechamento (use isCloser(c)):
         
@@ -432,6 +446,7 @@ bool ScopeValidator::validate(const string& text, string* mismatchDetail) {
         
     Se o código chegou até aqui, o escopo está validado:
     Retorne true
+
     */
 
     return true; 
@@ -449,7 +464,7 @@ bool ScopeValidator::validate(const string& text, string* mismatchDetail) {
 // (os nós deletam seus próprios filhos). Nenhuma ação manual é necessária.
 
 // =============================================================================
-// [MISSÃO 3.3 - INÍCIO: Inserção ordenada na BST (comparação de strings)]
+// [MISSÃO 4.1 - INÍCIO: Inserção ordenada na BST (comparação de strings)]
 // =============================================================================
 
 unique_ptr<VariableIndex::Node> VariableIndex::insertNode(unique_ptr<Node> node,
@@ -491,7 +506,7 @@ void VariableIndex::insert(const string& name) {
 }
 
 // =============================================================================
-// [MISSÃO 3.3 - FIM]
+// [MISSÃO 4.1 - FIM]
 // =============================================================================
 
 vector<string> VariableIndex::inOrder() const {
@@ -511,7 +526,7 @@ void VariableIndex::inOrderCollect(const Node* node, vector<string>& out) {
 }
 
 // =============================================================================
-// [MISSÃO 4.3 - INÍCIO: Motor de autocompletar por prefixo sobre a BST]
+// [MISSÃO 5.2 - INÍCIO: Motor de autocompletar por prefixo sobre a BST]
 // =============================================================================
 
 
@@ -572,7 +587,7 @@ vector<string> VariableIndex::autocomplete(const string& prefix) const {
 
 
 // =============================================================================
-// [MISSÃO 4.3 - FIM]
+// [MISSÃO 5.2 - FIM]
 // =============================================================================
 
 bool VariableIndex::empty() const noexcept {
@@ -619,7 +634,7 @@ void IdentifierScanner::scanInto(const string& line, const SyntaxHighlighter& hi
 }
 
 // =============================================================================
-// [MISSÃO 4.4 - INÍCIO: Motor de Estatísticas Textuais com Tabelas Hash]
+// [MISSÃO 5.3 - INÍCIO: Motor de Estatísticas Textuais com Tabelas Hash] - fazer
 // =============================================================================
 
 TextStatsResult TextStatistics::compute(const vector<string>& lines) {
@@ -629,8 +644,27 @@ TextStatsResult TextStatistics::compute(const vector<string>& lines) {
 
 
 // =============================================================================
-// [MISSÃO 4.4 - FIM]
+// [MISSÃO 5.3 - FIM]
 // =============================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* STUBS_ALUNO
 
