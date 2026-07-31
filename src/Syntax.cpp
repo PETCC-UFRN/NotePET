@@ -516,7 +516,10 @@ void VariableIndex::inOrderCollect(const Node* node, vector<string>& out) {
 
 
 void VariableIndex::collectWithPrefix(const Node* node, const string& prefix,
-                                       vector<string>& out) {
+                                       vector<string>& out){
+
+    (void)out; /// remover
+    
     if (node == nullptr) {
         return;
     }
