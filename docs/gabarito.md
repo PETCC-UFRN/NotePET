@@ -2,7 +2,7 @@
 
 Este documento descreve o raciocínio esperado para cada missão. Não contém o código de solução. Use o material para orientar alunos e avaliar entregas.
 
-### [MISSÃO 1.2] linearSearch: Busca Sequencial de Substring
+### [MISSÃO 2.1] linearSearch: Busca Sequencial de Substring
 
 **Enunciado detalhado:**
 Implemente uma busca que percorre todas as linhas do buffer, em ordem, e retorna o índice da **primeira** linha que contém a substring buscada (`needle`) em qualquer posição. Se nenhuma linha contiver, retornar `-1`.
@@ -18,7 +18,7 @@ Implemente uma busca que percorre todas as linhas do buffer, em ordem, e retorna
 * O tipo de retorno é long para representar valores negativos sem transbordo de size_t.
 * A função não assume ordenação do buffer.
 
-### [MISSÃO 1.3] binarySearch: Busca Binária
+### [MISSÃO 2.2] binarySearch: Busca Binária
 
 **Enunciado detalhado:**
 Implemente busca binária sobre o vetor de linhas, assumindo que ele já está ordenado lexicograficamente. Diferente da busca linear, aqui a correspondência é **exata**: a linha inteira precisa ser igual à string buscada, não apenas contê-la.
@@ -33,7 +33,7 @@ Implemente busca binária sobre o vetor de linhas, assumindo que ele já está o
 * Complexidade logarítmica estrita.
 * Uso de índices long para os limites evita transbordo se o limite superior for decrementado abaixo de zero.
 
-### [MISSÃO 1.4] insertionSort: Ordenação por Inserção In Place
+### [MISSÃO 2.3] insertionSort: Ordenação por Inserção In Place
 
 **Enunciado detalhado:**
 Ordene as linhas do buffer em ordem lexicográfica crescente, usando o algoritmo de ordenação por inserção, operando diretamente sobre o vetor (sem alocar uma estrutura auxiliar completa).
@@ -66,9 +66,7 @@ Preencha as tabelas internas de palavras-chave (`keywords_`) e tipos (`types_`) 
 ### [MISSÃO 3.2] ScopeValidator: Emparelhamento de Delimitadores
 
 **Enunciado detalhado:**
-Implemente a validação de que todo delimitador de abertura (`(`, `[`, `{`) em um texto tem um fechamento correspondente e na ordem correta, usando `std::stack<char>`. Em caso de erro, preencher uma mensagem descritiva do tipo de problema encontrado.
-
-Implemente a validação de que todo delimitador de abertura (`(`, `[`, `{`) em um texto tem um fechamento correspondente e na ordem correta. Você deverá deduzir e escolher a estrutura de dados mais adequada para a tarefa.
+Implemente a validação de que todo delimitador de abertura (`(`, `[`, `{`) em um texto tem um fechamento correspondente e na ordem correta. O aluno deverá deduzir e escolher a estrutura de dados mais adequada para a tarefa (`std::?????<char>`). Em caso de erro, preencher uma mensagem descritiva do tipo de problema encontrado.
 
 **Passo a passo do raciocínio:**
 * Percorrer o texto e guardar os delimitadores de abertura na estrutura escolhida.
@@ -79,7 +77,7 @@ Implemente a validação de que todo delimitador de abertura (`(`, `[`, `{`) em 
 * Uso correto da estrutura de dados ideal resultando em complexidade linear na varredura
 * Mensagens de erro cobrem as três falhas possíveis.
 
-### [MISSÃO 3.3] VariableIndex: Inserção Recursiva na Árvore
+### [MISSÃO 4.1] VariableIndex: Inserção Recursiva na Árvore
 
 **Enunciado detalhado:**
 Implemente a inserção ordenada de um nome de identificador em uma Árvore Binária de Busca, usando `std::unique_ptr<Node>` para posse dos filhos, com uma função auxiliar recursiva (`insertNode`) que recebe e devolve a posse da subárvore. Inserções de nomes já existentes devem ser ignoradas (comportamento de conjunto).
@@ -94,21 +92,7 @@ Implemente a inserção ordenada de um nome de identificador em uma Árvore Bin�
 * Duplicatas são ignoradas.
 * Gestão de memória usa unique_ptr sem alocação ou libertação explícitas.
 
-### [MISSÃO 4.1] Undo Redo: Duas Pilhas e Padrão Command
-
-**Enunciado detalhado:**
-Implemente o mecanismo de desfazer/refazer usando duas pilhas de `std::unique_ptr<Command>` (`undoStack_`, `redoStack_`). Cada edição do usuário deve ser registrada como um `Command` reversível; `undo()` deve reverter a última edição e movê-la para a pilha de redo; `redo()` deve reaplicar a última edição desfeita e devolvê-la para a pilha de undo.
-
-**Passo a passo do raciocínio:**
-* Toda nova edição empilha um comando.
-* Empilhar um novo comando esvazia a pilha de redo para evitar futuros alternativos inconsistentes.
-* O undo remove o comando do topo, reverte a ação, e empilha na outra estrutura.
-
-**Descrição da Solução Ideal:**
-* A limpeza da pilha de redo é completa após nova edição.
-* Cada comando gere apenas a sua própria operação usando polimorfismo.
-
-### [MISSÃO 4.2] mergeSort: Ordenação Eficiente
+### [MISSÃO 5.1] mergeSort: Ordenação Eficiente
 
 **Enunciado detalhado:**
 Implementar merge sort sobre o vetor de linhas, usando um vetor auxiliar (`scratch`) para a etapa de fusão, com as funções recursivas `mergeSortRange` (divide) e `mergeRanges` (combina).
@@ -123,7 +107,7 @@ Implementar merge sort sobre o vetor de linhas, usando um vetor auxiliar (`scrat
 * Complexidade log-linear em todos os casos.
 * O vetor auxiliar ocupa espaço linear e é alocado apenas uma vez.
 
-### [MISSÃO 4.3] Autocomplete: Busca por Prefixo
+### [MISSÃO 5.2] Autocomplete: Busca por Prefixo
 
 **Enunciado detalhado:**
 Implemente `collectWithPrefix`, uma travessia da BST que retorna, em ordem lexicográfica, todos os identificadores armazenados que começam com um prefixo dado. Prefixo vazio deve retornar todos os elementos.
@@ -138,7 +122,7 @@ Implemente `collectWithPrefix`, uma travessia da BST que retorna, em ordem lexic
 * A travessia respeita a ordem da árvore e gera sugestões ordenadas.
 * A poda de subárvores melhora a eficiência.
 
-### [MISSÃO 4.4] Estatísticas de Texto: Tabela Hash
+### [MISSÃO 5.3] Estatísticas de Texto: Tabela Hash
 
 **Enunciado detalhado:**
 Implemente `TextStatistics::compute`, que recebe todas as linhas do buffer e calcula: número de palavras únicas, comprimento médio das palavras, a palavra mais longa, e as 5 palavras mais frequentes (com contagem), usando `std::unordered_map` para contagem eficiente de frequência.
