@@ -461,26 +461,134 @@ Cursor TextBuffer::getCursor() const noexcept {
 // =============================================================================
 
 void TextBuffer::mergeSort() {
-    insertionSort();
+    // DICA 0: Siga o exemplo do 'mergeSort' mostrado no material do 1° dia, adaptando para
+    // o vetor de strings lines_.
+    // Comparar strings com '<=' respeita a ordem alfabética.
+
+    // DICA 1: Essa missão está dividida em 3 grandes funções. As outras duas
+    // já estão com o corpo vazio logo abaixo, com estas assinaturas:
+    //
+    //   // o "dividir": quebra o intervalo em duas metades, ordena cada uma
+    //   // recursivamente e depois funde novamente
+    //   void mergeSortRange(vector<string>& data,
+    //                       size_t left, size_t right,
+    //                       vector<string>& scratch);
+    //
+    //   // o "fundir": junta duas metades já ordenadas em uma só,
+    //   // usando o scratch como área de trabalho
+    //   void mergeRanges(vector<string>& data,
+    //                    size_t left, size_t mid, size_t right,
+    //                    vector<string>& scratch);
+    //
+    // O papel desta função aqui (mergeSort) é só preparar e disparar a recursão.
+
+    // DICA 2: Crie o vetor auxiliar UMA única vez, já com o tamanho certo:
+    //   vector<string> scratch(lines_.size());
+    // Para disparar a recursão sobre o intervalo completo:
+    //   mergeSortRange(lines_, 0, lines_.size() - 1, scratch);
+
+    /*
+
+    PSEUDOCÓDIGO (mergeSort):
+
+    Se lines_ tiver menos de 2 linhas:
+        Retorne (já está ordenado)
+
+    Crie o vetor auxiliar 'scratch', com o mesmo tamanho de lines_
+
+    Chame mergeSortRange sobre o intervalo completo:
+        do índice 0 até o último índice válido (lines_.size() - 1),
+        passando lines_ e o scratch
+
+    */
+
+    insertionSort(); // Provisório: enquanto o merge sort não existe, o Ctrl+O
+                     // usa o insertion sort (Missão 2.3). Substitua esta linha
+                     // pela sua implementação.
 }
 
 void TextBuffer::mergeSortRange(vector<string>& data,
                                  size_t left, size_t right,
                                  vector<string>& scratch) {
-    (void)data;
+    (void)data;    // remova essas 4 linhas depois que implementar a função
     (void)left;
     (void)right;
     (void)scratch;
+
+    // DICA 0: 'left' e 'right' são ÍNDICES (inclusivos) que delimitam o pedaço
+    // de 'data' que esta chamada deve ordenar.
+
+    // DICA 1: Calcule o índice do meio somando left à metade da diferença:
+    //   size_t mid = left + (right - left) / 2;
+    // (essa forma evita transbordo, diferente de (left + right) / 2)
+
+    // DICA 2: Para fundir as duas metades já ordenadas:
+    //   mergeRanges(data, left, mid, right, scratch);
+
+    /*
+
+    PSEUDOCÓDIGO (mergeSortRange):
+
+    Se o intervalo tiver 1 elemento ou menos (left >= right):
+        Retorne (nada a ordenar)
+
+    Calcule 'mid', o índice do meio entre left e right
+
+    Chame a si mesma para ordenar a metade esquerda (de left até mid)
+    Chame a si mesma para ordenar a metade direita  (de mid + 1 até right)
+        (repasse o mesmo scratch nas duas chamadas)
+
+    Chame mergeRanges para fundir as duas metades já ordenadas
+
+    */
 }
 
 void TextBuffer::mergeRanges(vector<string>& data,
                               size_t left, size_t mid, size_t right,
                               vector<string>& scratch) {
-    (void)data;
+    (void)data;    // remova essas 5 linhas depois que implementar a função
     (void)left;
     (void)mid;
     (void)right;
     (void)scratch;
+
+    // DICA 0: Quando esta função é chamada, os trechos data[left..mid] e
+    // data[mid+1..right] já estão ordenados (cada um por si). O objetivo é
+    // fundi-los em um único trecho ordenado.
+
+    // DICA 1: Os 3 índices devem ser do tipo size_t. Atenção ao 'k': ele
+    // começa em left, NÃO em 0 — o scratch usa as mesmas posições da faixa
+    // left..right, e é isso que permite a cópia de volta usar esses mesmos
+    // índices.
+
+    // DICA 2: Compare com '<=' (e não '<'): em caso de empate, o elemento
+    // da metade esquerda vem primeiro, o que mantém a ordenação estável.
+
+    /*
+
+    PSEUDOCÓDIGO (mergeRanges):
+
+    Crie 3 índices:
+        i começa em left      (percorre a metade esquerda)
+        j começa em mid + 1   (percorre a metade direita)
+        k começa em left      (posição de escrita no scratch)
+
+    Enquanto as duas metades tiverem elementos (i <= mid E j <= right):
+        Se data[i] <= data[j]:
+            Copie data[i] para scratch[k]; avance i e k
+        Senão:
+            Copie data[j] para scratch[k]; avance j e k
+
+    Enquanto sobrar elemento na metade esquerda (i <= mid):
+        Copie data[i] para scratch[k]; avance i e k
+
+    Enquanto sobrar elemento na metade direita (j <= right):
+        Copie data[j] para scratch[k]; avance j e k
+
+    Para cada índice x de left até right:
+        Copie scratch[x] de volta para data[x]
+
+    */
 }
 
 // =============================================================================

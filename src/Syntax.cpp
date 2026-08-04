@@ -634,12 +634,109 @@ void IdentifierScanner::scanInto(const string& line, const SyntaxHighlighter& hi
 }
 
 // =============================================================================
-// [MISSÃO 5.3 - INÍCIO: Motor de Estatísticas Textuais com Tabelas Hash] - fazer
+// [MISSÃO 5.3 - INÍCIO: Motor de Estatísticas Textuais com Tabelas Hash]
 // =============================================================================
 
 TextStatsResult TextStatistics::compute(const vector<string>& lines) {
-    (void)lines;
-    return TextStatsResult{}; // Todos os campos em seus valores padrão (zerados).
+    (void)lines; // remova essa linha depois que implementar a função
+
+    // DICA 0: Esta missão usa uma TABELA HASH (std::unordered_map) para contar
+    // a frequência das palavras do texto, como mostrado no material.
+    // O resultado é devolvido na struct TextStatsResult, que
+    // tem 4 campos: uniqueWords, avgLength, longestWord e top5Frequencies.
+
+    // DICA 1: Estruturas à declarar:
+    //   TextStatsResult result;                 // o resultado que será devolvido
+    //   unordered_map<string, int> frequency;   // tabela hash: palavra -> contagem
+    //   size_t totalWords = 0;                  // total de palavras (com repetição)
+    //   size_t totalLength = 0;                 // soma dos tamanhos das palavras
+
+    // DICA 2: Uma "palavra" é uma sequência de letras/números; qualquer outro
+    // caractere é separador. Testes/conversões prontos para montar as palavras
+    // (os casts evitam comportamento indefinido):
+    //   isalnum(static_cast<unsigned char>(line[i])) == 0   -> NÃO é letra/número
+    //   word += static_cast<char>(tolower(static_cast<unsigned char>(line[i])));
+
+    // DICA 3: A cada palavra completa, atualize os acumuladores:
+    //   ++frequency[word];   // se 'word' ainda não existe no mapa, o []
+    //                        // cria a entrada com 0, e o ++ a leva para 1
+    //   ++totalWords;
+    //   totalLength += word.size();
+    // E se word.size() for maior que result.longestWord.size(), guarde
+    // word em result.longestWord.
+
+    // DICA 4: Terminada a varredura, preencha os campos simples:
+    //   result.uniqueWords = static_cast<int>(frequency.size());
+    //   result.avgLength   = ... // totalLength dividido por totalWords, MAS:
+    //     - converta os dois com static_cast<double> antes de dividir
+    //       (senão a divisão inteira descarta as casas decimais);
+    //     - se totalWords for 0, use 0.0 (não dá para dividir por zero!).
+
+    // DICA 5: Para o Top 5 é preciso ORDENAR, e tabela hash não tem ordem.
+    // Copie o mapa para um vetor de pares e ordene com dois critérios
+    // (frequência decrescente; em empate, ordem alfabética). Snippet pronto:
+    //
+    //   vector<pair<string, int>> entries(frequency.begin(), frequency.end());
+    //   sort(entries.begin(), entries.end(),
+    //        [](const pair<string, int>& a, const pair<string, int>& b) {
+    //            if (a.second != b.second) {
+    //                return a.second > b.second; // maior frequência primeiro
+    //            }
+    //            return a.first < b.first;       // empate: ordem alfabética
+    //        });
+    //
+    // (num pair, '.first' é a palavra e '.second' é a contagem; o trecho
+    // iniciado por [] é uma "lambda": uma função-comparadora escrita ali
+    // mesmo, que o sort chama para decidir quem vem antes)
+
+    // DICA 6: Copie os primeiros pares de 'entries' para
+    // result.top5Frequencies — cuidado: podem existir MENOS de 5 palavras!
+    // Snippet pronto:
+    //   const size_t topCount = min<size_t>(5, entries.size());
+    //   result.top5Frequencies.assign(entries.begin(),
+    //                                  entries.begin() + static_cast<ptrdiff_t>(topCount));
+
+    /*
+
+    PSEUDOCÓDIGO:
+
+    Crie 'result' (o TextStatsResult que será devolvido)
+    Crie a tabela hash 'frequency' (palavra -> contagem)
+    Crie os contadores totalWords e totalLength, começando em 0
+
+    Para cada linha 'line' de lines:
+        Percorra a linha com um índice i:
+
+            Se line[i] NÃO for letra nem número:
+                Avance i e pule para o próximo caractere
+
+            Senão:
+                Crie uma string vazia 'word'
+                Enquanto i não chegar ao fim da linha E line[i] for letra ou número:
+                    Acrescente line[i] em 'word', convertido para minúscula
+                    Avance i
+
+                Some 1 na contagem de 'word' na tabela frequency
+                Some 1 em totalWords
+                Some o tamanho de 'word' em totalLength
+                Se 'word' for mais comprida que result.longestWord:
+                    Guarde 'word' em result.longestWord
+
+    result.uniqueWords recebe o número de entradas da tabela frequency
+    result.avgLength recebe totalLength dividido por totalWords
+        (se totalWords for 0, use 0.0)
+
+    Copie a tabela frequency para um vetor de pares 'entries'
+    Ordene 'entries': maior frequência primeiro; em caso de empate, ordem alfabética
+
+    Copie os 5 primeiros pares de 'entries' para result.top5Frequencies
+        (se existirem menos de 5, copie todos)
+
+    Retorne result
+
+    */
+
+    return TextStatsResult{}; // Provisório: troque por 'return result;' ao implementar.
 }
 
 

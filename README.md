@@ -14,19 +14,16 @@ Cada funcionalidade abaixo corresponde a uma "Missão" do minicurso e à estrutu
 
 | Missão | Funcionalidade | Estrutura/Algoritmo |
 |---|---|---|
-| 1.1 | Carregamento inicial do arquivo (`RawLineStore`) | Array dinâmico no heap (`unique_ptr<string[]>`) |
-| 1.2 | Busca de texto (Ctrl+F) | Busca linear por substring |
-| 1.3 | Busca por linha exata em buffer ordenado | Busca binária |
-| 1.4 | Ordenação alfabética das linhas | Insertion sort |
-| 2.1 | Inserir/remover linhas | TAD de linhas sobre `std::vector<string>` |
-| 2.2 | Edição de caracteres e navegação do cursor | Iteradores da STL |
+
+| 2.1 | Busca de texto (Ctrl+F) | Busca linear por substring |
+| 2.2 | Busca por linha exata em buffer ordenado | Busca binária |
+| 2.3 | Ordenação alfabética das linhas | Insertion sort |
 | 3.1 | Realce de sintaxe (syntax highlighting) para `.cpp` | Analisador léxico (tokenizer) |
-| 3.2 | Validação de escopo (parênteses/colchetes/chaves) | Pilha (`std::stack<char>`) |
-| 3.3 | Indexação de identificadores/variáveis | Árvore Binária de Busca (BST) |
-| 4.1 | Desfazer/Refazer (Undo/Redo) | Duas pilhas de comandos (padrão *Command*) |
-| 4.2 | Ordenação alfabética (Ctrl+O) | Merge sort |
-| 4.3 | Autocompletar por prefixo | Busca por prefixo na BST |
-| 4.4 | Painel de estatísticas do texto (Ctrl+W) | Tabela hash (`unordered_map`) + ordenação |
+| 3.2 | Validação de escopo (parênteses/colchetes/chaves) | (`std::?????<char>`) |
+| 4.1 | Indexação de identificadores/variáveis | Árvore Binária de Busca (BST) |
+| 5.1 | Ordenação alfabética (Ctrl+O) | Merge sort |
+| 5.2 | Autocompletar por prefixo | Busca por prefixo na BST |
+| 5.3 | Painel de estatísticas do texto (Ctrl+W) | Tabela hash (`unordered_map`) + ordenação |
 
 Funcionalidades adicionais de infraestrutura do editor:
 
