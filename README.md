@@ -14,7 +14,6 @@ Cada funcionalidade abaixo corresponde a uma "Missão" do minicurso e à estrutu
 
 | Missão | Funcionalidade | Estrutura/Algoritmo |
 |---|---|---|
-
 | 2.1 | Busca de texto (Ctrl+F) | Busca linear por substring |
 | 2.2 | Busca por linha exata em buffer ordenado | Busca binária |
 | 2.3 | Ordenação alfabética das linhas | Insertion sort |
